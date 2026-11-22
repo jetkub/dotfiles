@@ -55,10 +55,10 @@ bindkey "^[[3~" delete-char             # Delete key
 
 # Characters (besides letters and digits) that count as part of a word.
 #typeset -g MY_WORDCHARS='*?_-.~=$&;%(){}<>'
-typeset -g MY_WORDCHARS='?_~$&;%'
-typeset -g MY_WORD_SUFFIX='/.-'    # may trail a word; deleted with it
+typeset -g MY_WORDCHARS='?~$&;%'
+typeset -g MY_WORD_SUFFIX='/.-_'    # may trail a word; deleted with it
 #typeset -g MY_COARSE_WORDCHARS='_.$-/:~@%+=?&'  # coarse: part of a word
-typeset -g MY_COARSE_WORDCHARS='*?_-.~$@%+=?&(){}<>'  # coarse: part of a word
+typeset -g MY_COARSE_WORDCHARS='*?_-.~$@%+=?&(){}<>"'  # coarse: part of a word
 
 # _mw_len back|fwd <wordchars> <suffixchars>  ->  token length in $REPLY
 _mw_len() {
@@ -116,10 +116,10 @@ fine-kill-fwd()    { _mw_kill fwd  "$MY_WORDCHARS" "$MY_WORD_SUFFIX" }
 fine-back()        { _mw_move back "$MY_WORDCHARS" "$MY_WORD_SUFFIX" }
 fine-fwd()         { _mw_move fwd  "$MY_WORDCHARS" "$MY_WORD_SUFFIX" }
 
-coarse-kill-back() { _mw_kill back "$MY_COARSE_WORDCHARS" '' }
-coarse-kill-fwd()  { _mw_kill fwd  "$MY_COARSE_WORDCHARS" '' }
-coarse-back()      { _mw_move back "$MY_COARSE_WORDCHARS" '' }
-coarse-fwd()       { _mw_move fwd  "$MY_COARSE_WORDCHARS" '' }
+coarse-kill-back() { _mw_kill back "$MY_COARSE_WORDCHARS" "$MY_WORD_SUFFIX"}
+coarse-kill-fwd()  { _mw_kill fwd  "$MY_COARSE_WORDCHARS" "$MY_WORD_SUFFIX"}
+coarse-back()      { _mw_move back "$MY_COARSE_WORDCHARS" "$MY_WORD_SUFFIX"}
+coarse-fwd()       { _mw_move fwd  "$MY_COARSE_WORDCHARS" "$MY_WORD_SUFFIX"}
 
 for w in fine-kill-back fine-kill-fwd fine-back fine-fwd \
          coarse-kill-back coarse-kill-fwd coarse-back coarse-fwd; do
@@ -128,19 +128,19 @@ done
 unset w
 
 # Kill backward
-bindkey '^W'   fine-kill-back       # Ctrl-W: fine
-# iTerm2: ⌃<-Del send hex code 0x17 # Ctrl-Backspace: fine
-bindkey '^[^?' coarse-kill-back     # Alt-Backspace: coarse
+bindkey '^W'   coarse-kill-back     # Ctrl-W: coarse
+# iTerm2: ⌃<-Del send hex code 0x17 # Ctrl-Backspace
+bindkey '^[^?' fine-kill-back       # Alt-Backspace
 
 # Kill forward
-bindkey '^[[3;5~' fine-kill-fwd    # Ctrl-Delete: fine
-bindkey '^[[3;3~' coarse-kill-fwd  # Alt-Delete: coarse
+bindkey '^[[3;5~' coarse-kill-fwd  # Ctrl-Delete
+bindkey '^[[3;3~' fine-kill-fwd    # Alt-Delete
 
 # Move
-bindkey '^[[1;5D' fine-back         # Ctrl-Left
-bindkey '^[[1;5C' fine-fwd          # Ctrl-Right
-bindkey '^[[1;3D' coarse-back       # Alt-Left
-bindkey '^[[1;3C' coarse-fwd        # Alt-Right
+bindkey '^[[1;5D' coarse-back     # Ctrl-Left
+bindkey '^[[1;5C' coarse-fwd      # Ctrl-Right
+bindkey '^[[1;3D' fine-back       # Alt-Left
+bindkey '^[[1;3C' fine-fwd        # Alt-Right
 
 
 # Useful editing commands
