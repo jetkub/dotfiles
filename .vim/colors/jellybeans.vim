@@ -16,7 +16,8 @@ let g:colors_name = "jellybeans"
 "hi CTagsMember -- no settings --
 "hi CTagsGlobalConstant -- no settings --
 "hi Ignore -- no settings --
-hi Normal guifg=#e8e8d3 guibg=#191719 guisp=#151515 gui=NONE ctermfg=187 ctermbg=233 cterm=NONE
+"hi Normal guifg=#e8e8d3 guibg=#191719 guisp=#151515 gui=NONE ctermfg=187 ctermbg=233 cterm=NONE
+hi Normal guifg=#e8e8d3 guibg=#151515 guisp=#151515 gui=NONE ctermfg=187 ctermbg=233 cterm=NONE
 "hi CTagsImport -- no settings --
 "hi CTagsGlobalVariable -- no settings --
 "hi SpellRare -- no settings --
@@ -24,6 +25,8 @@ hi Normal guifg=#e8e8d3 guibg=#191719 guisp=#151515 gui=NONE ctermfg=187 ctermbg
 "hi Float -- no settings --
 "hi Union -- no settings --
 "hi Question -- no settings --
+hi Question guifg=#ffcc00 guibg=NONE gui=NONE ctermfg=220 ctermbg=NONE cterm=NONE
+"guifg=#ffcc00 guibg=NONE gui=bold
 "hi WarningMsg -- no settings --
 "hi VisualNOS -- no settings --
 "hi ModeMsg -- no settings --
@@ -37,6 +40,7 @@ hi Normal guifg=#e8e8d3 guibg=#191719 guisp=#151515 gui=NONE ctermfg=187 ctermbg
 "hi CTagsClass -- no settings --
 "hi Underlined -- no settings --
 "hi clear -- no settings --
+
 hi SignColumn guifg=#a0a8b0 guibg=#384048 guisp=#384048 gui=NONE ctermfg=103 ctermbg=238 cterm=NONE
 hi SpecialComment guifg=#799d6a guibg=NONE guisp=NONE gui=NONE ctermfg=65 ctermbg=NONE cterm=NONE
 hi Typedef guifg=#ffb964 guibg=NONE guisp=NONE gui=NONE ctermfg=215 ctermbg=NONE cterm=NONE
@@ -60,7 +64,6 @@ hi Special guifg=#799d6a guibg=NONE guisp=NONE gui=NONE ctermfg=65 ctermbg=NONE 
 hi LineNr guifg=#605958 guibg=#191719 guisp=#151515 gui=NONE ctermfg=59 ctermbg=233 cterm=NONE
 hi StatusLine guifg=#f0f0f0 guibg=#101010 guisp=#101010 gui=italic ctermfg=255 ctermbg=233 cterm=NONE
 hi Label guifg=#ffb964 guibg=NONE guisp=NONE gui=NONE ctermfg=215 ctermbg=NONE cterm=NONE
-hi PMenuSel guifg=#101010 guibg=#eeeeee guisp=#eeeeee gui=NONE ctermfg=233 ctermbg=255 cterm=NONE
 hi Search guifg=#f0a0c0 guibg=#302028 guisp=#302028 gui=underline ctermfg=218 ctermbg=236 cterm=underline
 hi Delimiter guifg=#668799 guibg=NONE guisp=NONE gui=NONE ctermfg=66 ctermbg=NONE cterm=NONE
 hi Statement guifg=#8197bf guibg=NONE guisp=NONE gui=NONE ctermfg=103 ctermbg=NONE cterm=NONE
@@ -69,7 +72,10 @@ hi Character guifg=#cf6a4c guibg=NONE guisp=NONE gui=NONE ctermfg=173 ctermbg=NO
 hi Number guifg=#cf6a4c guibg=NONE guisp=NONE gui=NONE ctermfg=173 ctermbg=NONE cterm=NONE
 hi Boolean guifg=#8197bf guibg=NONE guisp=NONE gui=NONE ctermfg=103 ctermbg=NONE cterm=NONE
 hi Operator guifg=#e8e8d3 guibg=#191719 guisp=#151515 gui=NONE ctermfg=187 ctermbg=233 cterm=NONE
-hi CursorLine guifg=NONE guibg=#1c1c1c guisp=#1c1c1c gui=NONE ctermfg=NONE ctermbg=234 cterm=NONE
+"hi CursorLine guifg=NONE guibg=#1c1c1c guisp=#1c1c1c gui=NONE ctermfg=NONE ctermbg=234 cterm=NONE
+hi CursorLine guifg=NONE guibg=#222022 guisp=#222022 gui=NONE ctermfg=NONE ctermbg=234 cterm=NONE
+"hi CursorLineNr gui=bold guifg=#080808 guibg=#ffaf00 cterm=bold ctermfg=232 ctermbg=214 
+hi CursorLineNr gui=bold guibg=NONE guifg=#ffaf00 cterm=bold ctermbg=NONE ctermfg=214 
 hi TabLineFill guifg=#9098a0 guibg=NONE guisp=NONE gui=NONE ctermfg=247 ctermbg=NONE cterm=NONE
 hi DiffDelete guifg=#220000 guibg=#220000 guisp=#220000 gui=NONE ctermfg=52 ctermbg=52 cterm=NONE
 hi CursorColumn guifg=NONE guibg=#1c1c1c guisp=#1c1c1c gui=NONE ctermfg=NONE ctermbg=234 cterm=NONE
@@ -85,7 +91,9 @@ hi Type guifg=#ffb964 guibg=NONE guisp=NONE gui=NONE ctermfg=215 ctermbg=NONE ct
 hi DiffChange guifg=NONE guibg=#100920 guisp=#100920 gui=NONE ctermfg=NONE ctermbg=234 cterm=NONE
 hi Cursor guifg=NONE guibg=#b0d0f0 guisp=#b0d0f0 gui=NONE ctermfg=NONE ctermbg=153 cterm=NONE
 hi Error guifg=NONE guibg=#902020 guisp=#902020 gui=NONE ctermfg=NONE ctermbg=88 cterm=NONE
-hi PMenu guifg=#ffffff guibg=#000000 guisp=#000000 gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
+" completion menu
+hi PMenu guifg=#ffffff guibg=#101010 guisp=#000000 gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
+hi PMenuSel guifg=#101010 guibg=#eeeeee guisp=#eeeeee gui=NONE ctermfg=233 ctermbg=255 cterm=NONE
 hi SpecialKey guifg=#808080 guibg=#343434 guisp=#343434 gui=NONE ctermfg=8 ctermbg=236 cterm=NONE
 hi Constant guifg=#cf6a4c guibg=NONE guisp=NONE gui=NONE ctermfg=173 ctermbg=NONE cterm=NONE
 hi Tag guifg=#799d6a guibg=NONE guisp=NONE gui=NONE ctermfg=65 ctermbg=NONE cterm=NONE
