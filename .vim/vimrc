@@ -13,9 +13,11 @@ set display+=lastline
 set display+=truncate
 set listchars=tab:▸\ ,eol:¬,space:·,trail:~,extends:>,precedes:<
 
-set term=xterm-256color
-set t_Co=256
-set termguicolors
+" Automatically enable termguicolors if supported by terminal
+source ~/.vim/truecolor.vim
+" Alternate way to load: searches 'runtimepath', file lives in ~/.vim/. 
+" Will continue silently if missing.
+"runtime truecolor.vim 
 
 " Cursor settings
 " Reference chart of values:
