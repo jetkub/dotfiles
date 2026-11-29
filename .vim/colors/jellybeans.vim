@@ -104,7 +104,8 @@ hi Error guifg=NONE guibg=#902020 guisp=#902020 gui=NONE ctermfg=NONE ctermbg=88
 "hi PMenu guifg=#ffffff guibg=#101010 guisp=#000000 gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
 hi PMenu guifg=#a0a0a0 guibg=#222022 guisp=#000000 gui=NONE ctermfg=249 ctermbg=234 cterm=NONE
 "hi PMenuSel guifg=#101010 guibg=#eeeeee guisp=#eeeeee gui=NONE ctermfg=233 ctermbg=255 cterm=NONE
-hi PMenuSel guifg=#101010 guibg=#c8c8c9 guisp=#c8c8c9 gui=NONE ctermbg=251 ctermfg=233 cterm=NONE
+"hi PMenuSel guifg=#101010 guibg=#c8c8c9 guisp=#c8c8c9 gui=NONE ctermbg=251 ctermfg=233 cterm=NONE
+hi PMenuSel guifg=#101010 guibg=#8dc9e6 guisp=#8dc9e6 gui=NONE ctermbg=251 ctermfg=233 cterm=NONE
 hi SpecialKey guifg=#808080 guibg=#343434 guisp=#343434 gui=NONE ctermfg=8 ctermbg=236 cterm=NONE
 hi Constant guifg=#cf6a4c guibg=NONE guisp=NONE gui=NONE ctermfg=173 ctermbg=NONE cterm=NONE
 hi Tag guifg=#799d6a guibg=NONE guisp=NONE gui=NONE ctermfg=65 ctermbg=NONE cterm=NONE
