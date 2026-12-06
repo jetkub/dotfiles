@@ -12,7 +12,7 @@ function! s:SupportsTrueColor() abort
     return system('tmux display -p "#{client_termfeatures}"') =~# '\<RGB\>'
   endif
 
-  if $COLORTERM ==# 'truecolor' || $COLORTERM ==# '24bit' || $LC_TERMINAL ==# 'iTerm2
+  if $COLORTERM ==# 'truecolor' || $COLORTERM ==# '24bit' || $LC_TERMINAL ==# 'iTerm2'
     return 1
   endif
 
