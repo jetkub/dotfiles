@@ -12,7 +12,7 @@ function! s:SupportsTrueColor() abort
     return system('tmux display -p "#{client_termfeatures}"') =~# '\<RGB\>'
   endif
 
-  if $COLORTERM ==# 'truecolor' || $COLORTERM ==# '24bit'
+  if $COLORTERM ==# 'truecolor' || $COLORTERM ==# '24bit' || $LC_TERMINAL ==# 'iTerm2
     return 1
   endif
 
@@ -25,12 +25,11 @@ function! s:SupportsTrueColor() abort
 endfunction
 
 if s:SupportsTrueColor()
-  set termguicolors
-
   " Tell Vim how to send RGB colors when running under tmux/screen
   if &term =~# '^\%(screen\|tmux\)'
     let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
     let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
   endif
+  set termguicolors
 endif
 
