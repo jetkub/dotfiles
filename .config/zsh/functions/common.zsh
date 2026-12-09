@@ -70,3 +70,63 @@ print_masked_key() {
         echo "${key:0:3}...${key: -3}"
     fi
 }
+
+# edits hosts file; tie domain to specific hostname
+hosts_select() (
+  mode=on
+  if [ "${1:-}" = "--off" ]; then
+    mode=off
+    shift
+  fi
+  
+  if [ "$#" -ne 1 ] || [ -z "$1" ]; then
+    echo "Usage: hosts_select [--off] <server-hostname>" >&2
+    exit 2
+  fi
+  
+  tmp=$(mktemp) || exit 1
+  trap 'rm -f "$tmp"' EXIT
+
+  if ! LOGIN_MODE="$mode" LOGIN_SERVER="$1" awk '
+    BEGIN { wanted = ENVIRON["LOGIN_SERVER"] }
+    {
+      original[NR] = row = $0
+      sub(/^[[:blank:]]*/, "", row)
+      commented[NR] = sub(/^#[[:blank:]]*/, "", row)
+
+      n = split(row, field, /[[:blank:]]+/)
+      if (n < 2 || field[1] ~ /^#/ || field[2] ~ /^#/) next
+      alias[NR] = field[2]
+
+      if (n < 3 || field[3] !~ /^#[^#]/) next
+      tag = substr(field[3], 2)
+      short_tag = tag
+      sub(/\..*$/, "", short_tag)
+      if (wanted == tag || wanted == short_tag) {
+        matches++
+        selected = NR
+        enabled = row
+      }
+    }
+    END {
+      if (matches != 1) exit 1
+      for (i = 1; i <= NR; i++) {
+        if (ENVIRON["LOGIN_MODE"] == "off")
+          print (i == selected && !commented[i] ? "#" original[i] : original[i])
+        else if (i == selected)
+          print enabled
+        else if (alias[i] == alias[selected] && !commented[i])
+          print "#" original[i]
+        else
+          print original[i]
+      }
+    }
+  ' /etc/hosts > "$tmp"; then
+    echo "Expected one row tagged for $1; /etc/hosts was not changed." >&2
+    exit 1
+  fi
+
+  sudo cp -p /etc/hosts /etc/hosts.bak &&
+    sudo tee /etc/hosts < "$tmp" > /dev/null
+)
+
