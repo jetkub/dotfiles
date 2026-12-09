@@ -13,11 +13,9 @@ set display+=lastline
 set display+=truncate
 set listchars=tab:▸\ ,eol:¬,space:·,trail:~,extends:>,precedes:<
 
-" Automatically enable termguicolors if supported by terminal
-source ~/.vim/truecolor.vim
-" Alternate way to load: searches 'runtimepath', file lives in ~/.vim/. 
-" Will continue silently if missing.
-"runtime truecolor.vim 
+" Automatically enable termguicolors if supported by terminal.
+" Will continue silently if file is missing.
+runtime truecolor.vim 
 
 " Cursor settings
 " Reference chart of values:
@@ -154,6 +152,9 @@ cnoremap <C-n> <Down>
 " Keep the selection after indenting so you can press `>` repeatedly:
 vnoremap < <gv
 vnoremap > >gv
+
+" Save file as root
+cnoremap w!! w !sudo tee > /dev/null %
 
 " =============================================================================
 " FUNCTIONS & COMMANDS
