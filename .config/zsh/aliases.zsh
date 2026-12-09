@@ -20,8 +20,14 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
   command -v limactl >/dev/null && alias lmc="limactl"
 fi
 
+# git conveniences
+alias gitmod="git diff --name-only --diff-filter=M"
+alias gitl="git log --oneline --max-count=10"
+
 # mdf alias for bare git repo dotfile management
 alias mdf="git --git-dir=$HOME/.mdf/ --work-tree=$HOME"
+alias mdfmod="mdf diff --name-only --diff-filter=M"
+alias mdfl="mdf log --oneline --max-count=10"
 
 # show color and use git style diff
 alias diff='diff --color=auto -u'
