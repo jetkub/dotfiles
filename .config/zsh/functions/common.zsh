@@ -32,101 +32,90 @@ z_search_conf() {
 }
 
 bin_script() {
-    local func_name="$0"
-    _bin_script_usage() {
-        echo "Moves script to \$HOME/bin"
-        echo "  Usage: $func_name <path/to/script>"
-    }
+    local usage='Usage: bin_script [-c|--copy] [-f|--force] [--] <path/to/script>'
+    local mode='link' force=0
+    local src dest
 
-    if [[ "$1" == "-h" || "$1" == "--help" ]]; then
-        _bin_script_usage
-        return 0
+    while (( $# )); do
+        case $1 in
+            -h|--help)
+                printf '%s\n' \
+                    'Symlink a script into $HOME/bin by default.' \
+                    'Use --copy to copy it and -f or --force to replace it.' \
+                    "$usage"
+                return 0
+                ;;
+            -c|--copy)
+                mode='copy'
+                shift
+                ;;
+            -f|--force)
+                force=1
+                shift
+                ;;
+            --)
+                shift
+                break
+                ;;
+            -*)
+                printf 'bin_script: unknown option: %s\n%s\n' "$1" "$usage" >&2
+                return 2
+                ;;
+            *)
+                break
+                ;;
+        esac
+    done
+
+    if (( $# != 1 )); then
+        printf '%s\n' "$usage" >&2
+        return 2
     fi
 
-    if [[ -z "$1" ]]; then
-        _bin_script_usage >&2
+    src=$1
+    if [[ ! -f $src ]]; then
+        printf 'bin_script: not a regular file: %s\n' "$src" >&2
         return 1
     fi
 
-    cp -f "$1" "$HOME/bin"
-    echo "Deployed $1 to ~/bin"
-}
+    # Build the dest path from the source filename
+    # ${src##*/} strips the longest prefix ending in /,
+    # so if this/path/is/given, $dest is $HOME/bin/given
+    dest="$HOME/bin/${src##*/}"
+    mkdir -p -- "$HOME/bin" || return
 
-print_term_col() {
-	for i in {0..255}; do
-		print -Pn "%K{$i}  %k%F{$i}${(l:3::0:)i}%f " ${${(M)$((i%6)):#3}:+$'\n'}
-	done
-}
+    if [[ -e $dest || -L $dest ]]; then
+        # Reject an existing destination unless --force was given
+        if (( ! force )); then
+            printf 'bin_script: destination already exists: %s\n' "$dest" >&2
+            return 1
+        fi
 
-print_masked_key() {
-    local key="$1"
-    local len=${#key}
+        # Refuse to replace entries other than files and symlinks
+        if [[ ! -f $dest && ! -L $dest ]]; then
+            printf 'bin_script: not a file or symlink: %s\n' "$dest" >&2
+            return 1
+        fi
+        # If source path and dest path match, don't remove
+        # ${src:h:A} - take the parent dir (head), make it Absolute, resolve symlinks
+        # ${src:t} - take the filename (tail)
+        if [[ "${src:h:A}/${src:t}" == "${dest:h:A}/${dest:t}" ]]; then
+            printf 'bin_script: source is the destination: %s\n' "$src" >&2
+            return 1
+        fi
 
-    if [[ -z "$key" ]]; then
-        echo "(not set)"
-    elif [[ "$len" -le 8 ]]; then
-        echo "***"
+        # Remove the old entry so cp won't follow a dest symlink
+        rm -- "$dest" || return
+    fi
+
+    if [[ $mode == 'copy' ]]; then
+        cp -- "$src" "$dest" || return
+        printf 'Copied %s to %s\n' "$src" "$dest"
     else
-        echo "${key:0:3}...${key: -3}"
+        # If src path is not absolute, prefix with current dir
+        [[ $src == /* ]] || src="$PWD/$src"
+        ln -s -- "$src" "$dest" || return
+        printf 'Linked %s -> %s\n' "$dest" "$src"
     fi
 }
-
-# edits hosts file; tie domain to specific hostname
-hosts_select() (
-  mode=on
-  if [ "${1:-}" = "--off" ]; then
-    mode=off
-    shift
-  fi
-  
-  if [ "$#" -ne 1 ] || [ -z "$1" ]; then
-    echo "Usage: hosts_select [--off] <server-hostname>" >&2
-    exit 2
-  fi
-  
-  tmp=$(mktemp) || exit 1
-  trap 'rm -f "$tmp"' EXIT
-
-  if ! LOGIN_MODE="$mode" LOGIN_SERVER="$1" awk '
-    BEGIN { wanted = ENVIRON["LOGIN_SERVER"] }
-    {
-      original[NR] = row = $0
-      sub(/^[[:blank:]]*/, "", row)
-      commented[NR] = sub(/^#[[:blank:]]*/, "", row)
-
-      n = split(row, field, /[[:blank:]]+/)
-      if (n < 2 || field[1] ~ /^#/ || field[2] ~ /^#/) next
-      alias[NR] = field[2]
-
-      if (n < 3 || field[3] !~ /^#[^#]/) next
-      tag = substr(field[3], 2)
-      short_tag = tag
-      sub(/\..*$/, "", short_tag)
-      if (wanted == tag || wanted == short_tag) {
-        matches++
-        selected = NR
-        enabled = row
-      }
-    }
-    END {
-      if (matches != 1) exit 1
-      for (i = 1; i <= NR; i++) {
-        if (ENVIRON["LOGIN_MODE"] == "off")
-          print (i == selected && !commented[i] ? "#" original[i] : original[i])
-        else if (i == selected)
-          print enabled
-        else if (alias[i] == alias[selected] && !commented[i])
-          print "#" original[i]
-        else
-          print original[i]
-      }
-    }
-  ' /etc/hosts > "$tmp"; then
-    echo "Expected one row tagged for $1; /etc/hosts was not changed." >&2
-    exit 1
-  fi
-
-  sudo cp -p /etc/hosts /etc/hosts.bak &&
-    sudo tee /etc/hosts < "$tmp" > /dev/null
-)
 
