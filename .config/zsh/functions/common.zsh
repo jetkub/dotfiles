@@ -119,3 +119,12 @@ bin_script() {
     fi
 }
 
+# git: show modified files, output filenames _only_
+gitmod() {
+  local root
+  root=$(git rev-parse --show-toplevel) || return
+  git diff -z --name-only --diff-filter=M "$@" |
+    tr '\0' '\n' |
+    root="$root" awk '{ print ENVIRON["root"] "/" $0 }'
+}
+
