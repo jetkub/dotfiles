@@ -139,21 +139,21 @@ print_masked_key() {
 }
 
 hosts_select () {
-    (
-        mode=on
-        if [ "${1:-}" = "--off" ]
-        then
-            mode=off
-            shift
-        fi
-        if [ "$#" -ne 1 ] || [ -z "$1" ]
-        then
-            echo "Usage: hosts_select [--off] <server-hostname>" >&2
-            exit 2
-        fi
-        tmp=$(mktemp)  || exit 1
-        trap 'rm -f "$tmp"' EXIT
-        if ! LOGIN_MODE="$mode" LOGIN_SERVER="$1" awk '
+  (
+    mode=on 
+    if [ "${1:-}" = "--off" ]
+    then
+      mode=off 
+      shift
+    fi
+    if [ "$#" -ne 1 ] || [ -z "$1" ]
+    then
+      echo "Usage: hosts_select [--off] <server-hostname>" >&2
+      exit 2
+    fi
+    tmp=$(mktemp)  || exit 1
+    trap 'rm -f "$tmp"' EXIT
+    if ! LOGIN_MODE="$mode" LOGIN_SERVER="$1" awk '
     BEGIN { wanted = ENVIRON["LOGIN_SERVER"] }
     {
       original[NR] = row = $0
@@ -188,12 +188,13 @@ hosts_select () {
       }
     }
   ' /etc/hosts > "$tmp"
-        then
-            echo "Expected one row tagged for $1; /etc/hosts was not changed." >&2
-            exit 1
-        fi
-        sudo cp -p /etc/hosts /etc/hosts.bak && sudo tee /etc/hosts < "$tmp" > /dev/null
-    )
+    then
+      echo "Expected one row tagged for $1; /etc/hosts was not changed." >&2
+      exit 1
+    fi
+    sudo cp -p /etc/hosts /etc/hosts.bak && sudo tee /etc/hosts < "$tmp" > /dev/null
+    cat /etc/hosts | grep "$1"
+  )
 }
 
 # git: show modified files, output filenames _only_
