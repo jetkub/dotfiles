@@ -21,13 +21,18 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 fi
 
 # git conveniences
-alias gitmod="git diff --name-only --diff-filter=M"
-alias gitl="git log --oneline --max-count=10"
+alias gl="git log --oneline --max-count=10"
+alias gs="git status"
+alias ga="git add"
+alias gc="git commit"
 
 # mdf alias for bare git repo dotfile management
-alias mdf="git --git-dir=$HOME/.mdf/ --work-tree=$HOME"
-alias mdfmod="mdf diff --name-only --diff-filter=M"
+# now a function in $ZDOTDIR/functions/mdf.zsh instead
+# alias mdf="git --git-dir=$HOME/.mdf/ --work-tree=$HOME"
 alias mdfl="mdf log --oneline --max-count=10"
+alias mdfs="mdf status"
+alias mdfa="mdf add"
+alias mdfc="mdf commit"
 
 # show color and use git style diff
 alias diff='diff --color=auto -u'
