@@ -21,7 +21,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 fi
 
 # git conveniences
-alias gl="git log --oneline --max-count=10"
+alias gl="git log --oneline"
 alias gs="git status"
 alias ga="git add"
 alias gc="git commit"
@@ -29,7 +29,7 @@ alias gc="git commit"
 # mdf alias for bare git repo dotfile management
 # now a function in $ZDOTDIR/functions/mdf.zsh instead
 # alias mdf="git --git-dir=$HOME/.mdf/ --work-tree=$HOME"
-alias mdfl="mdf log --oneline --max-count=10"
+alias mdfl="mdf log --oneline"
 alias mdfs="mdf status"
 alias mdfa="mdf add"
 alias mdfc="mdf commit"
