@@ -8,7 +8,7 @@ esac
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 MY_SH_COMMONS="$XDG_CONFIG_HOME/shell"
 
-for f in env.sh functions.sh aliases.sh; do
+for f in env.sh functions.sh mdf.sh aliases.sh; do
     [[ -r "$MY_SH_COMMONS/$f" ]] && source "$MY_SH_COMMONS/$f"
 done
 unset f

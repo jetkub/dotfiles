@@ -125,7 +125,8 @@ fi
 # --- Load custom functions ---
 
 source $ZDOTDIR/functions/common.zsh
-source $ZDOTDIR/functions/mdf.zsh
+source $MY_SH_COMMONS/functions.sh
+source $MY_SH_COMMONS/mdf.sh
 
 # Load macOS-specific functions
 if [[ "$OSTYPE" == "darwin"* ]]; then
