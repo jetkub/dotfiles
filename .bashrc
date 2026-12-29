@@ -40,3 +40,6 @@ unset color_prompt
 # Enable color support
 export CLICOLOR=1
 export LS_COLORS="${LS_COLORS:+$LS_COLORS:}so=01;36"
+
+# Add homebrew to start of $PATH
+PATH="/opt/homebrew/bin:${PATH}"
