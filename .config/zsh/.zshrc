@@ -88,8 +88,8 @@ fi
 # --- Load config modules ---
 
 source "$ZDOTDIR/completions.zsh"
-source "$ZDOTDIR/aliases.zsh"
 source "$ZDOTDIR/key_binds.zsh"
+source "$MY_SH_COMMONS/aliases.sh"
 
 
 # --- Set up tools ---

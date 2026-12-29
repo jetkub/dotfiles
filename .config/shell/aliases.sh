@@ -6,7 +6,7 @@ alias la="ls -halF"
 # preserve aliases when using sudo
 alias sudo='sudo '
 
-alias split_path='print -l ${(s/:/)PATH}'
+alias split_path='tr ":" "\n" <<< "$PATH"'
 
 command -v vim >/dev/null && alias vi="vim"
 command -v nvim >/dev/null && alias v="nvim"
@@ -25,6 +25,7 @@ alias gl="git log --oneline"
 alias gs="git status"
 alias ga="git add"
 alias gc="git commit"
+alias gp="git push"
 
 # mdf alias for bare git repo dotfile management
 # now a function in $ZDOTDIR/functions/mdf.zsh instead
@@ -33,6 +34,7 @@ alias mdfl="mdf log --oneline"
 alias mdfs="mdf status"
 alias mdfa="mdf add"
 alias mdfc="mdf commit"
+alias mdfp="mdf push"
 
 # show color and use git style diff
 alias diff='diff --color=auto -u'

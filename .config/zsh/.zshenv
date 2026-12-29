@@ -12,6 +12,7 @@ export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+export MY_SH_COMMONS="${MY_SH_COMMONS:-$XDG_CONFIG_HOME/shell}"
 export GOPATH="$HOME/go"
 
 
@@ -28,7 +29,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     # `TERM_PROGRAM=Apple_Terminal`
     # That script saves per-window state (cwd and separate history per window) so
     # Terminal can restore windows after a restart.
-    
+
     export SHELL_SESSION_DIR="$XDG_STATE_HOME/zsh/sessions"
 
     # machine-specific
