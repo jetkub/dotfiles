@@ -29,7 +29,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     # That script saves per-window state (cwd and separate history per window) so
     # Terminal can restore windows after a restart.
     
-    SHELL_SESSION_DIR="$XDG_STATE_HOME/zsh/sessions"
+    export SHELL_SESSION_DIR="$XDG_STATE_HOME/zsh/sessions"
 
     # machine-specific
     ## personal
