@@ -3,13 +3,12 @@ alias ls="ls --color=auto"
 alias ll="ls -hlF"
 alias la="ls -halF"
 
+# grep
+alias grep='grep --color=auto'
+alias grepc='grep --color=always' # preserve color when piped, e.g. pipe grepped logs to `tail -f`
+
 # preserve aliases when using sudo
 alias sudo='sudo '
-
-alias split_path='tr ":" "\n" <<< "$PATH"'
-
-command -v vim >/dev/null && alias vi="vim"
-command -v nvim >/dev/null && alias v="nvim"
 
 # Ruby
 command -v bundle >/dev/null && alias be="bundle exec"
@@ -43,3 +42,10 @@ alias diff='diff --color=auto -u'
 # useful when command obtained through homebrew shadows a system
 # provided command, e.g. `cmp`
 alias sys-man='man -M /usr/share/man'
+
+# Display new-line separated $PATH
+alias split_path='tr ":" "\n" <<< "$PATH"'
+
+# editor conveniences
+command -v vim >/dev/null && alias vi="vim"
+command -v nvim >/dev/null && alias v="nvim"
